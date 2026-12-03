@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0755b5"><title>DOTGROUP Community Chat</title>
+<style>
+:root{--b:#0755b5;--d:#061c3d;--r:#e32636;--ink:#15243a;--muted:#68778c;--line:#e4ebf5}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;font-family:Arial,sans-serif;color:var(--ink)}
+header{height:65px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.brand{font-weight:950;font-size:23px;color:var(--d);text-decoration:none}.brand span{color:var(--r)}
+.status{font-size:12px;color:#8b5c00;background:#fff5dc;padding:8px 12px;border-radius:30px}
+.app{max-width:1200px;height:calc(100vh - 85px);min-height:560px;margin:10px auto;display:grid;grid-template-columns:290px 1fr;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 35px #0b2c5010}
+.sidebar{border-right:1px solid var(--line);display:flex;flex-direction:column}.sidehead{padding:20px;border-bottom:1px solid var(--line)}.sidehead h2{margin:0 0 7px;color:var(--d)}.sidehead p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.group{margin:15px 10px;padding:12px;background:#edf4ff;border-radius:12px;display:flex;gap:12px;align-items:center}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(140deg,#0755b5,#6ea9ed);display:grid;place-items:center;color:white;font-weight:bold;flex-shrink:0}.group strong{font-size:13px}.group small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.sideNote{margin:auto 14px 14px;padding:12px;background:#f6f9ff;border:1px solid var(--line);border-radius:10px;font-size:11px;color:var(--muted);line-height:1.5}
+.chat{display:flex;flex-direction:column;min-width:0}.chathead{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}.chathead h1{font-size:16px;margin:0 0 4px;color:var(--d)}.chathead p{font-size:11px;color:var(--muted);margin:0}.members{margin-left:auto;color:var(--muted);font-size:11px}
+.notice{margin:12px 16px 0;padding:10px 12px;background:#fff7e7;color:#795500;border-radius:9px;font-size:12px;line-height:1.5}
+.messages{flex:1;overflow:auto;padding:20px;background:#f8faff}.date{text-align:center;color:#8995a6;font-size:11px;margin:8px 0 18px}.bubble{max-width:75%;background:white;border:1px solid var(--line);border-radius:13px;padding:12px;margin:10px 0}.bubble strong{font-size:11px;color:var(--b)}.bubble p{font-size:13px;line-height:1.5;margin:7px 0}.time{text-align:right;color:#8995a6;font-size:10px}
+.composerWrap{padding:12px 15px;border-top:1px solid var(--line)}.preview{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.preview span{font-size:11px;padding:7px 9px;background:#f0f4fa;border:1px solid var(--line);border-radius:8px}.composer{display:flex;align-items:flex-end;gap:8px}.tool{width:39px;height:40px;border:0;border-radius:10px;background:#eef4fc;color:var(--b);font-size:18px;cursor:pointer}.tool.recording{background:#ffe8e9;color:#c51e2b}textarea{flex:1;min-width:0;resize:none;min-height:42px;border:1px solid var(--line);border-radius:11px;padding:11px;font:13px Arial}.send{height:40px;padding:0 17px;background:var(--b);color:white;border:0;border-radius:10px;font-weight:bold}.send:disabled{opacity:.45}.small{text-align:center;color:#8995a6;font-size:10px;margin-top:8px}audio{max-width:100%;height:32px}
+@media(max-width:700px){.app{grid-template-columns:68px 1fr;margin:6px;height:calc(100vh - 77px)}.sidehead{padding:12px 5px;text-align:center}.sidehead h2{font-size:11px}.sidehead p,.sideNote,.group strong,.group small{display:none}.group{justify-content:center;margin:12px 4px;padding:7px 2px}.avatar{width:42px;height:42px}.members{display:none}.messages{padding:10px}.bubble{max-width:92%}.composerWrap{padding:8px}.tool{width:34px}.send{padding:0 10px}}
+</style></head><body>
+<header><a class="brand" href="index.html">DOT<span>GROUP</span></a><span class="status">Chat setup pending</span></header>
+<div class="app"><aside class="sidebar"><div class="sidehead"><h2>Communities</h2><p>Your Local Government Area community will appear after your membership access is verified.</p></div>
+<div class="group"><div class="avatar">L</div><div><strong>My LGA Community</strong><small>Assigned community</small></div></div>
+<div class="sideNote">One chat page will serve all 774 LGAs. The correct community will load from the member's verified State and LGA profile.</div></aside>
+<main class="chat"><div class="chathead"><div class="avatar">L</div><div><h1 id="title">My Local Government Community</h1><p>Your State · Your LGA</p></div><div class="members">Members-only community</div></div>
+<div class="notice">Interface preview: secure chat database, member permissions and file storage must be connected before messages can be published.</div>
+<section class="messages"><div class="date">Welcome to DOTGROUP Community Chat</div><div class="bubble"><strong>DOTGROUP COMMUNITY</strong><p>Members will be able to send text messages, pictures, voice notes and documents here.</p><div class="time">Preview</div></div></section>
+<div class="composerWrap"><div class="preview" id="preview"></div><div class="composer">
+<button class="tool" id="fileBtn" title="Attach file">＋</button><button class="tool" id="imageBtn" title="Add picture">▧</button><button class="tool" id="recordBtn" title="Record voice message">🎙</button>
+<textarea id="message" rows="1" placeholder="Write a message…"></textarea><button class="send" id="send" disabled>Send</button></div>
+<input id="files" type="file" multiple hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,.csv,audio/*"><input id="images" type="file" multiple hidden accept="image/*">
+<div class="small" id="state">Text, picture, file and voice-message controls are shown in this preview.</div></div></main></div>
+<script>
+(()=>{const $=id=>document.getElementById(id);let rec=null,stream=null,chunks=[];
+function item(t){const s=document.createElement('span');s.textContent=t;$('preview').appendChild(s)}
+$('fileBtn').onclick=()=>$('files').click();$('imageBtn').onclick=()=>$('images').click();
+$('files').onchange=e=>[...e.target.files].forEach(f=>item('📎 '+f.name));
+$('images').onchange=e=>[...e.target.files].forEach(f=>{item('🖼 '+f.name);const im=document.createElement('img');im.src=URL.createObjectURL(f);im.style='max-width:75px;max-height:60px;border-radius:7px';im.alt=f.name;$('preview').appendChild(im)});
+$('recordBtn').onclick=async()=>{if(rec&&rec.state==='recording'){rec.stop();$('recordBtn').classList.remove('recording');$('state').textContent='Recording stopped. This voice note is only a local preview.';return}
+try{stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{const blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});const a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(blob);$('preview').appendChild(a);item('🎙 Voice note recorded');stream.getTracks().forEach(t=>t.stop())};rec.start();$('recordBtn').classList.add('recording');$('state').textContent='Recording… tap microphone again to stop.'}catch(e){$('state').textContent='Microphone permission denied or recording unavailable.'}};
+$('message').oninput=()=>$('send').disabled=!$('message').value.trim();$('send').onclick=()=>$('state').textContent='Message sending is not enabled until the secure DOTGROUP chat backend is connected.';
+})();
+</script></body></html>
